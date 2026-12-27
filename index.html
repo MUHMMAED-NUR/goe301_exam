@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار مدخل إلى التعلم الإلكتروني (GOE301) | الجامعة الافتراضية السورية</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0fdfa;
+            color: #134e4a;
+        }
+        .option-card {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-card:hover {
+            border-color: #0f766e;
+            background-color: #f0fdfa;
+        }
+        .option-card.selected {
+            border-color: #0f766e;
+            background-color: #ccfbf1;
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+        }
+        .option-card.selected .option-letter {
+            background-color: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Academic Top Header (Deep Teal Palette) -->
+    <header class="bg-[#042f2e] text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#0f766e] border border-teal-400/30 flex items-center justify-center font-extrabold text-lg text-teal-50 shrink-0">
+                    G
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">اختبار مدخل إلى التعلم الإلكتروني (GOE301)</h1>
+                    <p class="text-xs sm:text-sm text-teal-200/80">لطلاب الجامعة الافتراضية السورية (SVU) • اختبار تدريبي تفاعلي</p>
+                </div>
+            </div>
+            <div class="text-xs bg-teal-900/90 border border-teal-700 px-3 py-1.5 rounded-full text-teal-100 font-medium">
+                38 سؤالاً • اختيار من متعدد وصح/خطأ
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Exam Toolbar -->
+    <div id="examToolbar" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-teal-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Progress & Timer -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold whitespace-nowrap">
+                <div class="flex items-center gap-1.5 text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0f766e]"></span>
+                    <span>المجاب: <span id="answeredCount" class="text-[#0f766e] font-bold">0</span> / <span id="totalToolbar">38</span></span>
+                </div>
+                <div id="liveScore" class="hidden items-center gap-3">
+                    <span class="text-[#059669]">صحيح: <span id="liveCorrect" class="font-bold">0</span></span>
+                    <span class="text-[#e11d48]">خطأ: <span id="liveWrong" class="font-bold">0</span></span>
+                </div>
+                <div id="timerBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-900 border border-teal-200" dir="ltr">
+                    <span id="timerDisplay" class="font-mono font-bold text-sm">45:00</span>
+                    <span class="text-xs text-teal-600">⏱</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="toggleViewBtn" onclick="toggleViewMode()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    عرض جميع الأسئلة
+                </button>
+                <button id="toggleNavBtn" onclick="toggleNavigator()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                    فهرس الأسئلة
+                </button>
+                <button onclick="requestSubmitExam()" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white shadow-sm transition">
+                    إنهاء الاختبار وعرض النتيجة
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar Line -->
+        <div class="w-full h-1 bg-teal-50">
+            <div id="progressBarFill" class="h-full bg-[#0f766e] transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Collapsible Question Navigator Drawer -->
+    <div id="navigatorPanel" class="hidden bg-slate-50 border-b border-slate-200 shadow-inner">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800">الانتقال السريع بين الأسئلة (1 - 38)</h3>
+                <div class="flex items-center gap-3 text-xs text-slate-600">
+                    <span id="legendExam" class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#0f766e] inline-block"></span> مُجاب</span>
+                    <span id="legendLearn" class="hidden items-center gap-3">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#059669] inline-block"></span> صحيح</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#e11d48] inline-block"></span> خطأ</span>
+                    </span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> غير مُجاب</span>
+                    <button onclick="toggleNavigator()" class="text-slate-500 hover:text-slate-800 font-bold mr-2">✕ إغلاق</button>
+                </div>
+            </div>
+            <div id="navigatorGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== 1. START SCREEN ==================== -->
+        <section id="startScreen" class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden">
+                <div class="bg-gradient-to-l from-[#042f2e] to-[#0f766e] p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">أسئلة الدورات والملاحظات والصور المرسلة</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">اختبار مقرر مدخل إلى التعلم الإلكتروني (GOE301)</h2>
+                    <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+                        <strong>38 سؤالاً</strong> مجمّعة من الصور المرسلة وملاحظات الطلاب وأسئلة الدورات ودفتر المقرر. اختر طريقة الحل: مع المصحّح الفوري، أو كامتحان حقيقي دون أي مساعدة.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Exam Settings -->
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200/80 space-y-3">
+                        <h3 class="text-sm font-bold text-[#042f2e]">إعدادات الاختبار:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                <input type="checkbox" id="shuffleToggle" class="w-4 h-4 rounded text-[#0f766e] focus:ring-[#0f766e] accent-[#0f766e]">
+                                <span class="text-slate-700 font-semibold">ترتيب الأسئلة عشوائياً</span>
+                            </label>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-slate-700 font-semibold whitespace-nowrap">مؤقت الامتحان:</span>
+                                <select id="timerModeSelect" class="bg-white border border-teal-300 rounded-lg px-2.5 py-1.5 text-sm text-slate-800 focus:outline-none focus:border-[#0f766e] flex-1">
+                                    <option value="countdown" selected>مع مؤقت (45 دقيقة)</option>
+                                    <option value="none">بدون مؤقت</option>
+                                    <option value="stopwatch">ساعة إيقاف مفتوحة</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode choice -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" onclick="startExam('learn')" class="text-right p-5 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] text-white shadow-md transition">
+                            <span class="block font-extrabold text-lg mb-1">ابدأ مع المصحّح الفوري</span>
+                            <span class="block text-sm leading-relaxed text-indigo-100">بعد كل إجابة يظهر تحتها الجواب الصحيح وتعليل الصح أو الخطأ مباشرة.</span>
+                        </button>
+                        <button type="button" onclick="startExam('exam')" class="text-right p-5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white shadow-md transition">
+                            <span class="block font-extrabold text-lg mb-1">ابدأ كامتحان حقيقي</span>
+                            <span class="block text-sm leading-relaxed text-teal-100">لا يظهر أي تصحيح أثناء الحل. تظهر العلامة والشروح بعد إنهاء الاختبار.</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. EXAM SCREEN ==================== -->
+        <section id="examScreen" class="hidden space-y-6">
+            <div id="questionsContainer" class="space-y-6"></div>
+
+            <!-- Pagination Controls -->
+            <div id="paginationControls" class="flex items-center justify-between gap-4 pt-2">
+                <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    → السؤال السابق
+                </button>
+                <span id="pageIndicator" class="text-sm font-bold text-slate-600">سؤال 1 من 38</span>
+                <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    السؤال التالي ←
+                </button>
+            </div>
+
+            <!-- Bottom Submit Button (All-Questions mode) -->
+            <div id="allModeSubmitWrap" class="hidden pt-4 text-center">
+                <button onclick="requestSubmitExam()" class="px-8 py-3.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-bold text-lg shadow-md transition">
+                    إنهاء الاختبار وعرض النتيجة النهائية
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. RESULTS SCREEN ==================== -->
+        <section id="resultsScreen" class="hidden space-y-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden">
+                <div id="resultHeaderBanner" class="p-6 sm:p-8 text-white bg-gradient-to-l from-[#042f2e] to-[#0f766e] text-center">
+                    <span id="gradeBadge" class="inline-block px-4 py-1 rounded-full text-sm font-bold bg-white/20 mb-3">النتيجة النهائية</span>
+                    <div class="flex items-baseline justify-center gap-2 my-2" dir="ltr">
+                        <span id="scoreValue" class="text-5xl sm:text-6xl font-extrabold">0</span>
+                        <span id="scoreTotal" class="text-2xl text-teal-200 font-bold">/ 38</span>
+                    </div>
+                    <p id="percentageText" class="text-xl font-bold text-teal-100">0%</p>
+                    <p id="timeSpentText" class="text-xs sm:text-sm text-teal-100/90 mt-2"></p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 text-center">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div id="statCorrect" class="text-2xl font-extrabold text-[#059669]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-emerald-800">إجابة صحيحة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                            <div id="statWrong" class="text-2xl font-extrabold text-[#e11d48]">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-rose-800">إجابة خاطئة</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                            <div id="statSkipped" class="text-2xl font-extrabold text-slate-700">0</div>
+                            <div class="text-xs sm:text-sm font-semibold text-slate-600">غير مجابة</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-center text-[#0f766e] font-bold text-sm sm:text-base">
+                        بالتوفيق للجميع في امتحان مدخل إلى التعلم الإلكتروني (GOE301) — نتمنى لكم أعلى العلامات!
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button id="showSolutionsBtn" onclick="revealSolutions()" class="flex-1 py-4 px-6 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-extrabold text-base sm:text-lg shadow-md hover:shadow-lg transition">
+                            عرض الحل والشرح التفصيلي لجميع الأسئلة
+                        </button>
+                        <button onclick="retakeExam()" class="py-4 px-6 rounded-xl bg-white border-2 border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-base transition">
+                            إعادة الاختبار من جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 4. SOLUTIONS & EXPLANATIONS ==================== -->
+            <div id="solutionsSection" class="hidden space-y-5 pt-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-teal-100 shadow-sm">
+                    <h2 class="text-lg font-extrabold text-slate-900">الحل والشرح التفصيلي لجميع الأسئلة</h2>
+                    <div class="flex flex-wrap gap-2" id="solutionFilters">
+                        <button onclick="filterSolutions('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0f766e] text-white transition">الكل</button>
+                        <button onclick="filterSolutions('wrong')" data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الخاطئة</button>
+                        <button onclick="filterSolutions('correct')" data-filter="correct" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإجابات الصحيحة</button>
+                        <button onclick="filterSolutions('skipped')" data-filter="skipped" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">غير المجابة</button>
+                    </div>
+                </div>
+                <div id="solutionsContainer" class="space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">تأكيد إنهاء الاختبار</h3>
+            <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+                    متابعة الحل
+                </button>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white font-bold text-sm transition">
+                    نعم، إنهاء وعرض النتيجة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#042f2e] text-teal-100/80 border-t border-teal-900 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center space-y-2">
+            <p class="text-sm sm:text-base font-semibold text-white">
+                بالتوفيق للجميع في الامتحان — شاركوا هذا الاختبار مع زملائكم لتعم الفائدة 🌟
+            </p>
+            <p class="text-xs sm:text-sm text-teal-300/70 font-mono tracking-wide" dir="ltr">
+                by Muhammed Nur BENNA
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const LETTERS = ['أ', 'ب', 'ج', 'د'];
+        const QUESTIONS_DATA = [
+            {
+                id: 1,
+                text: "مما يلي لا يعتبر من العوائق التي يواجهها التعلم التقليدي:",
+                options: ["نقص أعضاء الهيئة التدريسية", "محدود في المكان", "يحتاج إلى أجهزة حاسوب متصلة بشبكة الإنترنت", "محدود في الزمان"],
+                correct: 2,
+                explanation: "التعلم التقليدي محدود في المكان والزمان ويعاني أحياناً من نقص الكوادر، لكنه لا يحتاج إلى أجهزة حاسوب متصلة بالإنترنت (هذه من متطلبات التعلم الإلكتروني)."
+            },
+            {
+                id: 2,
+                text: "يعتمد التعلم الإلكتروني على غرفة الصف والطلاب وعلى المدرس الذي يقود عملية التعليم:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ هذا تعريف التعلم التقليدي وليس التعلم الإلكتروني."
+            },
+            {
+                id: 3,
+                text: "يُعرّف التعلم الإلكتروني بأنه:",
+                options: [
+                    "طريقة للتعليم تعتمد على التقانات الحديثة بجميع أنواعها من حواسيب وشبكات ووسائط متعددة وآليات بحث ومكتبات إلكترونية ومواقع إنترنت، في إيصال المعلومة للمتعلم بأقصر وقت وأقل جهد وأكبر فائدة.",
+                    "نموذج من التربية والتعليم يعتمد على غرفة الصف والطلاب وعلى المدرس الذي يقود عملية التعليم",
+                    "نموذج من التعليم يساعد على توفير التعلم لطلاب من فئات عمرية مختلفة ولكن ضمن غرفة الصف التقليدية",
+                    "نموذج من التعليم التقليدي الذي يعتمد على وجود حواسيب"
+                ],
+                correct: 0,
+                explanation: "التعلم الإلكتروني يعتمد على التقانات الحديثة والإنترنت لإيصال المعلومة بأقصر وقت وأقل جهد وأكبر فائدة."
+            },
+            {
+                id: 4,
+                text: "ظهر مصطلح التعلم الإلكتروني بشكل احترافي لأول مرة عام:",
+                options: ["1998", "1999", "2000", "2001"],
+                correct: 1,
+                explanation: "ظهر مصطلح التعلم الإلكتروني لأول مرة عام 1999."
+            },
+            {
+                id: 5,
+                text: "درّس تلاميذه الاختزال عن طريق المراسلات في عام 1840:",
+                options: ["اسحق بيتمان", "سيدني بريسي", "ب. ف. سكينر", "جوزيف بيتمان"],
+                correct: 0,
+                explanation: "إسحق بيتمان (Isaac Pitman) هو من درّس تلاميذه الاختزال عن طريق المراسلات عام 1840."
+            },
+            {
+                id: 6,
+                text: "قام سيدني بريسي بروفيسور العلوم النفسية في جامعة أوهايو باختراع أول آلة اختبار في عام:",
+                options: ["1922", "1923", "1925", "1924"],
+                correct: 3,
+                explanation: "اخترع سيدني بريسي أول آلة اختبار في عام 1924."
+            },
+            {
+                id: 7,
+                text: "يمكن للطالب حضور دروسه بنفس شروط الصف في العالم الحقيقي، ومن ثم استكمال خطة الدرس من خلال إنجاز عمله الدراسي اعتماداً على الوسائط المتعددة والإنترنت ضمن:",
+                options: ["التعلم الميكروي", "التعلم المتمازج", "التعلم المستمر", "التعلم الإلكتروني السريع"],
+                correct: 1,
+                explanation: "الجمع بين الحضور في الصف الحقيقي وإنجاز العمل عبر الإنترنت والوسائط المتعددة يُسمى التعلم المتمازج (Blended Learning)."
+            },
+            {
+                id: 8,
+                text: "تسمح هذه الطريقة بتعلم الطلاب من خلال الاستفادة من مجموعة أفكار ومهارات الآخرين المسجلين معهم في المقرر أو الصف:",
+                options: ["التعلم المتمازج", "التعلم الاجتماعي والتعاوني", "التعلم باستخدام منطق اللعب"],
+                correct: 1,
+                explanation: "الاستفادة من أفكار ومهارات الآخرين المسجلين في نفس المقرر هي تعريف التعلم الاجتماعي والتعاوني."
+            },
+            {
+                id: 9,
+                text: "واحد مما يلي يعتبر من المواصفات العامة لواجهات نظام إدارة التعلم:",
+                options: [
+                    "واضح، جذاب، سهل التصفح والاستخدام",
+                    "قابل للتشكيل والتعديل تبعاً لمعايير تطبيقات الوب المستخدمة في المؤسسة التعليمية",
+                    "تحتوي صفحته الابتدائية على عملية تسجيل دخول، لا تسمح لمن لا ينتمي إلى المؤسسة بالوصول إلى النظام",
+                    "جميع الإجابات صحيحة"
+                ],
+                correct: 3,
+                explanation: "جميع الخيارات الثلاثة الأولى تُعد من المواصفات العامة الأساسية لواجهات أنظمة إدارة التعلم (LMS)."
+            },
+            {
+                id: 10,
+                text: "يعتبر السؤال الآتي من أي نمط: (عبّر عن رأيك تجاه ما يلي...) موافق جداً، موافق، حيادي، غير موافق، غير موافق بشدة:",
+                options: ["توافقي الإجابة", "تقديري الإجابة", "متعدد الإجابة", "جميع الأجوبة خاطئة"],
+                correct: 0,
+                explanation: "السؤال الذي يعتمد على مقياس ليكرت (موافق جداً ... غير موافق بشدة) يُصنف في المقرر كسؤال توافقي الإجابة."
+            },
+            {
+                id: 11,
+                text: "اختر التعريف الصحيح لمؤثر هاوثورن (Hawthorne effect):",
+                options: [
+                    "أن أداء المتعلم يتغير إيجابياً نتيجة إحساسه بأنه غير متابع ومنفرد أثناء التعليم",
+                    "أن أداء المتعلم يتغير سلبياً نتيجة إحساسه بأنه قيد الملاحظة والمتابعة من الآخرين",
+                    "أن أداء المتعلم يتغير إيجابياً نتيجة إحساسه بأنه قيد الملاحظة والمتابعة من الآخرين"
+                ],
+                correct: 2,
+                explanation: "مؤثر هاوثورن يعني أن أداء المتعلم يتغير إيجابياً نتيجة إحساسه أنه تحت المراقبة والمتابعة من الآخرين."
+            },
+            {
+                id: 12,
+                text: "في سؤال الاستبيان: «التدخين يسبب سرطان، ما رأيك بالتدخين؟ أو هل تشجع التدخين؟» — ما تقييم صياغة هذا السؤال؟",
+                options: ["سؤال صحيح وحيادي", "سؤال غير حيادي / موجه (خطأ في التصميم)"],
+                correct: 1,
+                explanation: "خطأ؛ من قواعد الاستبيان الجيد التأكد من حيادية الأسئلة وعدم صياغتها بطريقة توجّه المستفتى أو تجعله يشعر بالحرج من اختيار إجابة معينة."
+            },
+            {
+                id: 13,
+                text: "يُستخدم نظام إدارة الصلاحيات في:",
+                options: [
+                    "تحديد أدوار وصلاحيات كل مستخدم (بإضافة أو حذف أو تعديل الصلاحيات)",
+                    "السماح للمعلمين بتنفيذ المهام المخصصة لهم",
+                    "السماح للمتعلمين بالتقدم للامتحان وتنفيذه فقط",
+                    "جميع الإجابات صحيحة"
+                ],
+                correct: 3,
+                explanation: "نظام إدارة الصلاحيات هو أحد الأنظمة الجزئية لنظام إدارة الامتحانات، ويدير أدوار وصلاحيات جميع المستخدمين (مدير النظام فقط من يحددها)."
+            },
+            {
+                id: 14,
+                text: "يُفضَّل أن يكون الاستبيان طويلاً يحوي أسئلة كثيرة:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ يجب أن يكون الاستبيان قصيراً وبسيطاً بحيث تتراوح مدة الإجابة بين 5 إلى 20 دقيقة كحد أعظمي."
+            },
+            {
+                id: 15,
+                text: "في أقسام الغرض التعليمي (RLO)، تُعد «الأهمية» من العناصر المهمة في المقدمة:",
+                options: ["صح", "خطأ"],
+                correct: 0,
+                explanation: "صحيح؛ مقدمة الغرض التعليمي تشمل: التمهيد، الأهمية، المخطط العام، السيناريو، الهدف، والمتطلبات."
+            },
+            {
+                id: 16,
+                text: "تزويد الطالب بكافة احتياجات ومتطلبات الدراسة بتحديد موعد وزمان محدد هو التعلم غير المتزامن:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ التعلم غير المتزامن لا يحتاج إلى تحديد مكان وزمان محددين."
+            },
+            {
+                id: 17,
+                text: "واحد مما يلي لا يعتبر من العناصر الرئيسية لغرض معلومات قابل لإعادة الاستخدام:",
+                options: ["المحتوى", "التمهيد", "التقييم", "التمارين العملية"],
+                correct: 1,
+                explanation: "العناصر الرئيسية لغرض المعلومات القابل لإعادة الاستخدام هي (المحتوى، التمارين العملية، التقييم)، أما التمهيد فهو من عناصر مقدمة الغرض التعليمي."
+            },
+            {
+                id: 18,
+                text: "يُنسب مصطلح الغرض التعليمي إلى:",
+                options: ["Tom Kelly", "Chuck Barritt", "Wayne Hodgins", "George Betman"],
+                correct: 2,
+                explanation: "واضع مصطلح الغرض التعليمي (Learning Object) هو Wayne Hodgins."
+            },
+            {
+                id: 19,
+                text: "الغرض التعليمي هو:",
+                options: [
+                    "كيان رقمي تم تصميمه بهدف موافقة هدف تعليمي محدد ويمكن إعادة استخدامه لدعم عملية التعلم.",
+                    "إجرائية تطوير وربط الكيانات الرقمية",
+                    "طيف واسع من الأنظمة التي تنظم وتوفر إمكانيات الوصول إلى خدمات تعليمية آنية",
+                    "منصة عمل تسمح بنشر المحتوى التعليمي وتثبيت أدوات الاتصال اللازمة للوصول إليه"
+                ],
+                correct: 0,
+                explanation: "الغرض التعليمي هو كيان رقمي مصمم لتحقيق هدف تعليمي محدد وقابل لإعادة الاستخدام."
+            },
+            {
+                id: 20,
+                text: "يعتبر RLO المكون الأساسي للنظام التعليمي ويمثل:",
+                options: ["فصل دراسي كامل", "مادة تعليمية واحدة", "مجموعة من المواد المتشابهة"],
+                correct: 1,
+                explanation: "يمثل الغرض التعليمي القابل لإعادة الاستخدام (RLO) مادة تعليمية واحدة، ويشكل مجموع RLOs منهاجاً تعليمياً متكاملاً."
+            },
+            {
+                id: 21,
+                text: "لا يمكن تحميل أي غرض تعليمي في نظام إدارة التعلم إلا إذا كان يتبع أحد معايير بناء الأغراض التعليمية:",
+                options: ["صح", "خطأ"],
+                correct: 0,
+                explanation: "صحيح؛ أنظمة LMS تشترط التوافق مع أحد المعايير القياسية (مثل SCORM) لتحميل الغرض التعليمي وتشغيله."
+            },
+            {
+                id: 22,
+                text: "المستفيد من الغرض التعليمي هو:",
+                options: ["PTS", "LMS", "AMS"],
+                correct: 1,
+                explanation: "نظام إدارة التعلم (LMS) هو المستفيد من الأغراض التعليمية التي ينتجها نظام إدارة المحتوى (LCMS)."
+            },
+            {
+                id: 23,
+                text: "يعتبر نظام إدارة العملية التعليمية (LMS) ونظام إدارة المحتوى التعليمي (LCMS) نظامين متطابقين تماماً:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ LCMS مخصص لتأليف المحتوى وإدارته وتخزينه، بينما LMS مخصص لإدارة العملية التعليمية وتسجيل الطلاب ومتابعتهم."
+            },
+            {
+                id: 24,
+                text: "واحد مما يلي يعتبر من الوظائف المتاحة لجميع المستخدمين في نظام إدارة المحتوى التعليمي:",
+                options: ["تعديل كلمة السر", "إضافة منهاج جديد", "البحث", "الإجابتين 1 و 3"],
+                correct: 3,
+                explanation: "تعديل كلمة السر والبحث متاحان لجميع المستخدمين، بينما إضافة منهاج جديد من صلاحيات مدير النظام فقط."
+            },
+            {
+                id: 25,
+                text: "يعتمد إصدار SCORM التالي على معايير جديدة لـ API:",
+                options: ["SCORM 1.1", "SCORM 1.2", "SCORM 2004", "SCORM 1.3"],
+                correct: 2,
+                explanation: "إصدار SCORM 2004 هو الذي جاء بمعايير جديدة لواجهة برمجة التطبيقات (API)."
+            },
+            {
+                id: 26,
+                text: "الاستبيان هو نفسه المسح الاستبياني:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الاستبيان هو الوثيقة أو مجموعة الأسئلة المكتوبة فقط، أما المسح الاستبياني فهو العملية الشاملة لجمع الردود وتحليلها."
+            },
+            {
+                id: 27,
+                text: "السؤال الآتي من نمط مفتوح الإجابة نصي: «كم أنفقت على استخدام الإنترنت الشهر الماضي؟»",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ هذا السؤال من نمط مفتوح الإجابة رقمي وليس نصياً."
+            },
+            {
+                id: 28,
+                text: "من نمط الأسئلة مغلقة الإجابة: «هل لديك هاتف جوال؟ نعم / لا»:",
+                options: ["صح", "خطأ"],
+                correct: 0,
+                explanation: "صحيح؛ لأنه سؤال مغلق أحادي الإجابة."
+            },
+            {
+                id: 29,
+                text: "تعتبر الاتصالات الهاتفية الأداة المثلى لإجراء مسح استبياني منخفض الكلفة:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الاستبيان عبر الويب/الإنترنت هو الأقل كلفة والأسرع."
+            },
+            {
+                id: 30,
+                text: "العينة هي كافة العناصر ضمن التعداد الهدف:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ العينة هي مجموعة جزئية من التعداد، أما كافة العناصر فهي التعداد نفسه."
+            },
+            {
+                id: 31,
+                text: "النمذجة العشوائية البسيطة مناسبة للحالات التي يكون فيها التعداد كبيراً:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ النمذجة العشوائية البسيطة مناسبة عندما يكون التعداد صغيراً."
+            },
+            {
+                id: 32,
+                text: "عندما يكون الهدف من الاستبيان هو الحصول على أفكار جديدة، فمن الأفضل استخدام طريقة:",
+                options: ["أسئلة التقييم", "أسئلة التصنيف", "الأسئلة المفتوحة", "الأسئلة المغلقة"],
+                correct: 2,
+                explanation: "الأسئلة المفتوحة تتيح للمشارك التعبير بحرية واقتراح أفكار جديدة."
+            },
+            {
+                id: 33,
+                text: "تهدف مراجعة البيانات إلى تنظيف البيانات واستبعاد الاستبيانات المشكوك في صحتها:",
+                options: ["صح", "خطأ"],
+                correct: 0,
+                explanation: "صحيح؛ المراجعة هي المرحلة الأولى في تحليل البيانات وتهدف لتنظيفها واستبعاد الاستبيانات غير الصالحة."
+            },
+            {
+                id: 34,
+                text: "تأتي عملية التصنيف بعد مراجعة البيانات:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ التصنيف يأتي بعد الترميز (الترتيب: المراجعة ← الترميز ← التصنيف ← التصحيح الإحصائي ← التفسير)."
+            },
+            {
+                id: 35,
+                text: "للحكم على متحولين أنهما مترابطين خطياً يجب أن تكون قيمة معامل الترابط R قريبة من الصفر:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ يجب أن تكون قريبة من الواحد بالقيمة المطلقة (1 أو -1)."
+            },
+            {
+                id: 36,
+                text: "في حال كانت قيمة معامل الربط R = -1 فإن:",
+                options: ["المتحولان يتغيران بنفس الاتجاه", "المتحولان يتغيران باتجاهين متعاكسين", "غير ذلك"],
+                correct: 1,
+                explanation: "الإشارة السالبة تعني ارتباطاً عكسياً؛ أي أن المتحولين يتغيران باتجاهين متعاكسين."
+            },
+            {
+                id: 37,
+                text: "يعتبر نظام إدارة الصلاحيات نظاماً جزئياً من:",
+                options: ["نظام إدارة التعلم", "نظام إدارة الامتحانات", "نظام إدارة المحتوى", "نظام إدارة التقارير"],
+                correct: 1,
+                explanation: "نظام إدارة الصلاحيات هو أحد الأنظمة الجزئية العشرة التابعة لنظام إدارة الامتحانات (AMS)."
+            },
+            {
+                id: 38,
+                text: "يمكن لأي مستخدم في النظام تحديد الصلاحيات التي يريد استخدامها:",
+                options: ["صح", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ مدير النظام فقط هو من يحدد صلاحيات المستخدمين والمجموعات."
+            }
+        ];
+
+        let activeQuestions = [];
+        let userAnswers = {};
+        let currentIndex = 0;
+        let viewMode = 'single';
+        let examMode = 'exam';
+        let timerMode = 'countdown';
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        const TOTAL_COUNTDOWN_SECONDS = 45 * 60;
+
+        function setShown(id, shown) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden', !shown);
+            el.classList.toggle('flex', shown);
+        }
+
+        function startExam(mode) {
+            examMode = mode === 'learn' ? 'learn' : 'exam';
+            const shouldShuffle = document.getElementById('shuffleToggle').checked;
+            timerMode = document.getElementById('timerModeSelect').value;
+
+            activeQuestions = [...QUESTIONS_DATA];
+            if (shouldShuffle) {
+                for (let i = activeQuestions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+                }
+            }
+
+            userAnswers = {};
+            currentIndex = 0;
+            secondsElapsed = 0;
+            viewMode = 'single';
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('examToolbar').classList.remove('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+
+            document.getElementById('totalToolbar').textContent = activeQuestions.length;
+            document.getElementById('scoreTotal').textContent = `/ ${activeQuestions.length}`;
+            document.getElementById('toggleViewBtn').textContent = 'عرض جميع الأسئلة';
+
+            const learn = examMode === 'learn';
+            setShown('liveScore', learn);
+            setShown('legendLearn', learn);
+            setShown('legendExam', !learn);
+
+            const timerBadge = document.getElementById('timerBadge');
+            if (timerMode === 'none') {
+                timerBadge.classList.add('hidden');
+                clearInterval(timerInterval);
+            } else {
+                timerBadge.classList.remove('hidden');
+                startTimer();
+            }
+
+            updateProgressUI();
+            renderNavigator();
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+                if (timerMode === 'countdown' && secondsElapsed >= TOTAL_COUNTDOWN_SECONDS) {
+                    clearInterval(timerInterval);
+                    confirmSubmitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timerDisplay');
+            let secs = timerMode === 'countdown'
+                ? Math.max(0, TOTAL_COUNTDOWN_SECONDS - secondsElapsed)
+                : secondsElapsed;
+            const mins = Math.floor(secs / 60);
+            const remSecs = secs % 60;
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+            if (timerMode === 'countdown' && secs <= 300) {
+                display.classList.add('text-[#e11d48]');
+            } else {
+                display.classList.remove('text-[#e11d48]');
+            }
+        }
+
+        function formatDuration(totalSecs) {
+            const mins = Math.floor(totalSecs / 60);
+            const secs = totalSecs % 60;
+            return `${mins} دقيقة و ${secs} ثانية`;
+        }
+
+        function buildFeedbackHTML(q, chosen) {
+            if (chosen === q.correct) {
+                return `
+                    <div class="mt-5 rounded-xl border-2 border-[#059669] bg-emerald-50 p-4 sm:p-5 text-sm sm:text-base leading-loose text-slate-800">
+                        <div class="font-extrabold text-[#059669] text-base sm:text-lg mb-1">✓ إجابة صحيحة</div>
+                        <div>${q.explanation}</div>
+                    </div>`;
+            }
+            return `
+                <div class="mt-5 rounded-xl border-2 border-[#e11d48] bg-rose-50 p-4 sm:p-5 text-sm sm:text-base leading-loose text-slate-800">
+                    <div class="font-extrabold text-[#e11d48] text-base sm:text-lg mb-1">✕ إجابة خاطئة</div>
+                    <div class="mb-2"><strong class="text-[#059669]">الإجابة الصحيحة (${LETTERS[q.correct]}):</strong> ${q.options[q.correct]}</div>
+                    <div class="pt-2 border-t border-rose-200"><strong>السبب:</strong> ${q.explanation}</div>
+                </div>`;
+        }
+
+        function buildQuestionCardHTML(q, displayNumber) {
+            const selected = userAnswers[q.id];
+            const revealed = examMode === 'learn' && selected !== undefined;
+            const optionsHTML = q.options.map((optText, idx) => {
+                const isSelected = selected === idx;
+                if (revealed) {
+                    let box = 'border-slate-200 bg-white opacity-70';
+                    let letter = 'border-slate-300 bg-slate-50 text-slate-700';
+                    let tag = '';
+                    if (idx === q.correct) {
+                        box = 'border-[#059669] bg-emerald-50';
+                        letter = 'border-[#059669] bg-[#059669] text-white';
+                        tag = `<span class="text-xs font-bold text-[#059669] shrink-0">${isSelected ? 'إجابتك ✓' : 'الصحيح'}</span>`;
+                    } else if (isSelected) {
+                        box = 'border-[#e11d48] bg-rose-50';
+                        letter = 'border-[#e11d48] bg-[#e11d48] text-white';
+                        tag = '<span class="text-xs font-bold text-[#e11d48] shrink-0">إجابتك ✕</span>';
+                    }
+                    return `
+                        <div class="w-full text-right p-3.5 sm:p-4 rounded-xl border-2 ${box} flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg border-2 ${letter} flex items-center justify-center font-bold text-sm shrink-0">${LETTERS[idx]}</span>
+                            <span class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed flex-1">${optText}</span>
+                            ${tag}
+                        </div>`;
+                }
+                return `
+                    <button type="button"
+                        onclick="selectOption(${q.id}, ${idx}, ${displayNumber - 1})"
+                        class="option-card w-full text-right p-3.5 sm:p-4 rounded-xl border-2 ${isSelected ? 'selected' : 'border-slate-200 bg-white'} flex items-center gap-3.5 cursor-pointer">
+                        <span class="option-letter w-8 h-8 rounded-lg border-2 ${isSelected ? 'border-[#0f766e] bg-[#0f766e] text-white' : 'border-slate-300 bg-slate-50 text-slate-700'} flex items-center justify-center font-bold text-sm shrink-0">
+                            ${LETTERS[idx]}
+                        </span>
+                        <span class="text-slate-800 text-sm sm:text-base font-medium leading-relaxed flex-1">${optText}</span>
+                    </button>`;
+            }).join('');
+
+            return `
+                <article id="q-card-${displayNumber}" class="bg-white rounded-2xl shadow-sm border border-teal-100 p-5 sm:p-7">
+                    <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#042f2e] text-white text-xs sm:text-sm font-bold">
+                            السؤال ${displayNumber} من ${activeQuestions.length}
+                        </span>
+                    </div>
+                    <div class="text-slate-900 text-base sm:text-lg font-bold leading-loose mb-5">
+                        ${q.text}
+                    </div>
+                    <div class="space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" role="status" aria-live="polite">${revealed ? buildFeedbackHTML(q, selected) : ''}</div>
+                </article>`;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const pagination = document.getElementById('paginationControls');
+            const allSubmit = document.getElementById('allModeSubmitWrap');
+
+            if (viewMode === 'single') {
+                const q = activeQuestions[currentIndex];
+                container.innerHTML = buildQuestionCardHTML(q, currentIndex + 1);
+                pagination.classList.remove('hidden');
+                allSubmit.classList.add('hidden');
+                document.getElementById('pageIndicator').textContent = `سؤال ${currentIndex + 1} من ${activeQuestions.length}`;
+                document.getElementById('prevBtn').disabled = currentIndex === 0;
+                document.getElementById('nextBtn').disabled = currentIndex === activeQuestions.length - 1;
+            } else {
+                container.innerHTML = activeQuestions.map((q, idx) => buildQuestionCardHTML(q, idx + 1)).join('');
+                pagination.classList.add('hidden');
+                allSubmit.classList.remove('hidden');
+            }
+        }
+
+        function selectOption(questionId, optionIndex, arrayIndex) {
+            if (examMode === 'learn' && userAnswers[questionId] !== undefined) return;
+            userAnswers[questionId] = optionIndex;
+            updateProgressUI();
+            renderNavigator();
+
+            if (viewMode === 'single') {
+                renderQuestions();
+            } else {
+                const cardEl = document.getElementById(`q-card-${arrayIndex + 1}`);
+                if (cardEl) {
+                    const temp = document.createElement('div');
+                    temp.innerHTML = buildQuestionCardHTML(activeQuestions[arrayIndex], arrayIndex + 1);
+                    cardEl.replaceWith(temp.firstElementChild);
+                }
+            }
+
+            if (examMode === 'learn') {
+                const panel = document.querySelector(`#q-card-${arrayIndex + 1} .feedback`);
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function toggleViewMode() {
+            viewMode = viewMode === 'single' ? 'all' : 'single';
+            document.getElementById('toggleViewBtn').textContent =
+                viewMode === 'single' ? 'عرض جميع الأسئلة' : 'عرض سؤال تلو الآخر';
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleNavigator() {
+            document.getElementById('navigatorPanel').classList.toggle('hidden');
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigatorGrid');
+            grid.innerHTML = activeQuestions.map((q, idx) => {
+                const isAnswered = userAnswers[q.id] !== undefined;
+                const isCurrent = viewMode === 'single' && idx === currentIndex;
+                let classes = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+                if (isAnswered && examMode === 'learn') {
+                    classes += userAnswers[q.id] === q.correct
+                        ? 'bg-[#059669] text-white border-[#059669] '
+                        : 'bg-[#e11d48] text-white border-[#e11d48] ';
+                } else if (isAnswered) {
+                    classes += 'bg-[#0f766e] text-white border-[#0f766e] ';
+                } else {
+                    classes += 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 ';
+                }
+                if (isCurrent) {
+                    classes += 'ring-2 ring-amber-400 ring-offset-1 ';
+                }
+                return `<button type="button" onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            if (viewMode === 'single') {
+                renderQuestions();
+                renderNavigator();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const el = document.getElementById(`q-card-${idx + 1}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            document.getElementById('navigatorPanel').classList.add('hidden');
+        }
+
+        function updateProgressUI() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answeredCount').textContent = answered;
+            const right = activeQuestions.filter(q => userAnswers[q.id] === q.correct).length;
+            document.getElementById('liveCorrect').textContent = right;
+            document.getElementById('liveWrong').textContent = answered - right;
+            const pct = (answered / activeQuestions.length) * 100;
+            document.getElementById('progressBarFill').style.width = `${pct}%`;
+        }
+
+        function requestSubmitExam() {
+            const answered = Object.keys(userAnswers).length;
+            const unanswered = activeQuestions.length - answered;
+            const msgEl = document.getElementById('confirmModalMessage');
+
+            if (unanswered > 0) {
+                msgEl.innerHTML = `لقد أجبت عن <strong>${answered}</strong> سؤالاً من أصل ${activeQuestions.length}، ولا يزال هناك <strong class="text-[#e11d48]">${unanswered}</strong> سؤالاً بدون إجابة. هل أنت متأكد من رغبتك في إنهاء الاختبار الآن وعرض النتيجة؟`;
+            } else {
+                msgEl.innerHTML = `لقد أجبت عن جميع الأسئلة (${activeQuestions.length} / ${activeQuestions.length}). هل تريد إنهاء الاختبار الآن وعرض النتيجة النهائية؟`;
+            }
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmSubmitExam() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('examToolbar').classList.add('hidden');
+            document.getElementById('navigatorPanel').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            calculateAndDisplayResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateAndDisplayResults() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            activeQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans === undefined) skippedCount++;
+                else if (ans === q.correct) correctCount++;
+                else wrongCount++;
+            });
+
+            const percentage = Math.round((correctCount / activeQuestions.length) * 100);
+            const banner = document.getElementById('resultHeaderBanner');
+            const badge = document.getElementById('gradeBadge');
+
+            if (percentage >= 85) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-emerald-800 to-[#059669] text-center';
+                badge.textContent = 'ممتاز — أداء رائع جداً!';
+            } else if (percentage >= 60) {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-[#042f2e] to-[#0f766e] text-center';
+                badge.textContent = 'ناجح — مستوى جيد جداً';
+            } else {
+                banner.className = 'p-6 sm:p-8 text-white bg-gradient-to-l from-slate-800 to-[#e11d48] text-center';
+                badge.textContent = 'يحتاج إلى مراجعة إضافية (علامة النجاح 60%)';
+            }
+
+            document.getElementById('scoreValue').textContent = correctCount;
+            document.getElementById('percentageText').textContent = `النسبة المئوية: ${percentage}%`;
+            document.getElementById('timeSpentText').textContent =
+                timerMode === 'none' ? 'بدون مؤقت' : `الوقت المستغرق: ${formatDuration(secondsElapsed)}`;
+
+            document.getElementById('statCorrect').textContent = correctCount;
+            document.getElementById('statWrong').textContent = wrongCount;
+            document.getElementById('statSkipped').textContent = skippedCount;
+        }
+
+        function revealSolutions() {
+            const sec = document.getElementById('solutionsSection');
+            sec.classList.remove('hidden');
+            filterSolutions('all');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function filterSolutions(filterType) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0f766e] text-white transition';
+                } else {
+                    btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+
+            const container = document.getElementById('solutionsContainer');
+            const filtered = activeQuestions.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+                const ans = userAnswers[q.id];
+                if (filterType === 'correct') return ans === q.correct;
+                if (filterType === 'wrong') return ans !== undefined && ans !== q.correct;
+                if (filterType === 'skipped') return ans === undefined;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 font-semibold">لا توجد أسئلة ضمن هذا التصنيف.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(({ q, num }) => {
+                const ans = userAnswers[q.id];
+                const isCorrect = ans === q.correct;
+                const isSkipped = ans === undefined;
+
+                let statusBadge = '';
+                if (isCorrect) statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-[#059669]">✓ إجابة صحيحة</span>`;
+                else if (isSkipped) statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-200 text-slate-700">• لم يتم الحل</span>`;
+                else statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-[#e11d48]">✕ إجابة خاطئة</span>`;
+
+                const optionsHTML = q.options.map((optText, idx) => {
+                    const isRightOpt = idx === q.correct;
+                    const isUserWrongOpt = idx === ans && ans !== q.correct;
+
+                    let boxClass = 'border-slate-200 bg-white text-slate-700';
+                    let letterClass = 'border-slate-300 bg-slate-50 text-slate-600';
+                    let tag = '';
+
+                    if (isRightOpt) {
+                        boxClass = 'border-[#059669] bg-emerald-50 text-emerald-950';
+                        letterClass = 'border-[#059669] bg-[#059669] text-white';
+                        tag = `<span class="text-xs font-bold text-[#059669] shrink-0">الإجابة الصحيحة</span>`;
+                    } else if (isUserWrongOpt) {
+                        boxClass = 'border-[#e11d48] bg-rose-50 text-rose-950';
+                        letterClass = 'border-[#e11d48] bg-[#e11d48] text-white';
+                        tag = `<span class="text-xs font-bold text-[#e11d48] shrink-0">إجابتك</span>`;
+                    }
+
+                    return `
+                        <div class="p-3 rounded-xl border-2 ${boxClass} flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-md border ${letterClass} flex items-center justify-center font-bold text-xs shrink-0">${LETTERS[idx]}</span>
+                            <span class="text-sm sm:text-base font-medium flex-1 leading-relaxed">${optText}</span>
+                            ${tag}
+                        </div>`;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-teal-100 p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#042f2e] text-white text-xs font-bold">السؤال ${num}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-slate-900 text-base font-bold leading-loose">${q.text}</div>
+                        <div class="space-y-2">${optionsHTML}</div>
+                        <div class="mt-3 p-4 rounded-xl bg-teal-50/70 border-r-4 border-[#0f766e] text-sm text-slate-800 leading-loose">
+                            <div class="font-extrabold text-[#0f766e] mb-1">الشرح والسبب:</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        function retakeExam() {
+            clearInterval(timerInterval);
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('solutionsSection').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
