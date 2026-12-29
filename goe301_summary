@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص مقرر مدخل إلى التعلم الإلكتروني (GOE301) | Muhammed Nur BENNA</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0fdfa;
+            color: #134e4a;
+        }
+        .section-anchor {
+            scroll-margin-top: 90px;
+        }
+        .card-hover {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .card-hover:hover {
+            box-shadow: 0 6px 20px -4px rgba(15, 118, 110, 0.12);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Academic Top Header (Deep Teal Palette matching exam site) -->
+    <header class="bg-[#042f2e] text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-right">
+                <div class="w-11 h-11 rounded-lg bg-[#0f766e] border border-teal-400/30 flex items-center justify-center font-extrabold text-xl text-teal-50 shrink-0 mx-auto sm:mx-0">
+                    G
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-bold leading-tight">ملخص مقرر مدخل إلى التعلم الإلكتروني (GOE301)</h1>
+                    <p class="text-xs sm:text-sm text-teal-200/85 mt-0.5">لطلاب الجامعة الافتراضية السورية (SVU) • الفصول الستة كاملة مع التدريبات</p>
+                </div>
+            </div>
+            <div class="text-xs bg-teal-900/90 border border-teal-700 px-3.5 py-1.5 rounded-full text-teal-100 font-semibold whitespace-nowrap" dir="ltr">
+                Muhammed Nur BENNA
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation Toolbar -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-teal-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Chapter Quick Links -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs sm:text-sm font-bold whitespace-nowrap">
+                <a href="#ch1" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 1</a>
+                <a href="#ch2" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 2</a>
+                <a href="#ch3" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 3</a>
+                <a href="#ch4" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 4</a>
+                <a href="#ch5" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 5</a>
+                <a href="#ch6" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-[#0f766e] hover:bg-teal-100 transition">الفصل 6</a>
+            </div>
+
+            <!-- Question Links (Required in sticky bar) -->
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold whitespace-nowrap">
+                <a href="https://muhmmaed-nur.github.io/goe301_exam/" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-lg bg-[#4f46e5] hover:bg-[#4338ca] text-white shadow-sm transition">
+                    أسئلة مهمة
+                </a>
+                <a href="https://muhmmaed-nur.github.io/goe301_exam/goe301_exam-v3.html" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white shadow-sm transition">
+                    جميع أسئلة المقرر
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- Hero / Top Questions Links Box -->
+        <section class="bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden">
+            <div class="bg-gradient-to-l from-[#042f2e] to-[#0f766e] p-6 sm:p-8 text-white">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-3">ملخص شامل ومنسق بكتابة واضحة</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">ملخص مادة مدخل إلى التعلم الإلكتروني (GOE301)</h2>
+                <p class="text-teal-50 text-sm sm:text-base leading-relaxed">
+                    إعداد وتنسيق <strong class="text-white" dir="ltr">Muhammed Nur BENNA</strong> — تم تحويل الملخص بالكامل من الكتابة اليدوية إلى نص منسق وواضح، مع جميع الجداول والمقارنات والتدريبات لكل فصل.
+                </p>
+
+                <!-- Prominent Buttons at Top of Page -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+                    <a href="https://muhmmaed-nur.github.io/goe301_exam/" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between p-4 rounded-xl bg-[#4f46e5] hover:bg-[#4338ca] text-white shadow-md transition">
+                        <div>
+                            <span class="block font-extrabold text-base sm:text-lg">أسئلة مهمة</span>
+                            <span class="block text-xs text-indigo-100 mt-0.5">اختبار الأسئلة المهمة والمركزة للمقرر</span>
+                        </div>
+                        <span class="text-xl font-bold shrink-0">←</span>
+                    </a>
+                    <a href="https://muhmmaed-nur.github.io/goe301_exam/goe301_exam-v3.html" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between p-4 rounded-xl bg-teal-600 hover:bg-teal-500 border border-teal-400/40 text-white shadow-md transition">
+                        <div>
+                            <span class="block font-extrabold text-base sm:text-lg">جميع أسئلة المقرر</span>
+                            <span class="block text-xs text-teal-50 mt-0.5">بنك الأسئلة الشامل (من الفصل الأول للأخير)</span>
+                        </div>
+                        <span class="text-xl font-bold shrink-0">←</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="p-5 sm:p-6 bg-teal-50/50 border-t border-teal-100">
+                <h3 class="text-sm font-bold text-[#042f2e] mb-3">فهرس الفصول:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-sm font-semibold">
+                    <a href="#ch1" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">1. الفصل الأول: التعلم الإلكتروني</a>
+                    <a href="#ch2" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">2. الفصل الثاني: منصات وأدوات التعلم الإلكتروني</a>
+                    <a href="#ch3" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">3. الفصل الثالث: أنظمة إدارة التعلم</a>
+                    <a href="#ch4" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">4. الفصل الرابع: أنظمة إدارة المحتوى التعليمي</a>
+                    <a href="#ch5" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">5. الفصل الخامس: أنظمة إدارة الامتحانات</a>
+                    <a href="#ch6" class="p-2.5 rounded-lg bg-white border border-teal-200/70 hover:border-[#0f766e] text-slate-800 transition">6. الفصل السادس: مفاهيم حديثة في التعلم الإلكتروني</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 1 ==================== -->
+        <section id="ch1" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل الأول: التعلم الإلكتروني</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 01</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">الحدود والعوائق التي يواجهها التعلم التقليدي</h3>
+                    <ol class="list-decimal list-inside space-y-1 pr-2">
+                        <li>محدود في المكان.</li>
+                        <li>محدود في الزمان.</li>
+                        <li>محدود في استجابة الطلاب.</li>
+                        <li>محدود في انتقاء الطلاب.</li>
+                        <li>نقص أعضاء الهيئة التدريسية.</li>
+                    </ol>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-bold text-[#042f2e] mb-2">النموذج التقليدي للتعليم</h3>
+                        <p>في بداية القرن العشرين وحتى عام 2000 اعتمد نموذج التربية والتعليم البسيط على غرفة الصف والطلاب والمدرس (حضور جسدي). وعند ظهور الإنترنت انقلبت المفاهيم.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                        <h3 class="font-bold text-[#0f766e] mb-2">التعلم الإلكتروني</h3>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>يعتمد التقانات الحديثة لإيصال المعلومة بأقل وقت وجهد وأكبر فائدة.</li>
+                            <li>شكل جديد من أشكال الاتصال بين المدرس والطالب حيث تم الانتقال من بيئة مغلقة تعتمد على المعلم والكتاب إلى بيئة مفتوحة مرنة مليئة بالمصادر.</li>
+                            <li>تتمثل أهميته في تحوّل الطالب من متلقٍ للمعلومات إلى شريك أساسي في عملية التعليم، فتحوّل «التعليم» إلى «تعلم».</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">الحاجة إلى التعلم الإلكتروني (الميزات الأساسية)</h3>
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li>القدرة على تبادل المعلومات بجميع أنواع الصيغ مثل: الفيديو، العروض التقديمية، وثائق نصية (PDF, Word).</li>
+                        <li>إجراء ندوات عبر الإنترنت (صفوف افتراضية) والتواصل مع الأساتذة عبر الدردشة والمنتديات.</li>
+                        <li>توفر مجموعة كبيرة من أنظمة إدارة التعلم (LMS) المزودة بوسائل لإيصال المحتوى التعليمي وعرضه وتنفيذ وتصحيح الاختبارات بشكل تلقائي وتقييم الطالب.</li>
+                        <li>يُعتبر التعلم الإلكتروني في متناول الجميع ويلائم نمط حياتهم ويسمح لغير المتفرغ بمواصلة عمله واكتساب مؤهلات جديدة.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">عوامل الانتقال إلى التعليم الإلكتروني</h3>
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li>إطلاق شبكة الإنترنت أدى إلى تطورات مهمة في مجال التعليم.</li>
+                        <li>وسائل التواصل الاجتماعية (فيسبوك وغيره) ساعدت على تواصل المتعلمين مع بعضهم.</li>
+                        <li>التطور المستمر للتقنيات في عالم التعلم الإلكتروني جعل المقرر التعليمي ممتعاً.</li>
+                        <li>تبني الشركات منهج التدريب عبر التعلم الإلكتروني لانخفاض التكاليف وعدم انتقال الموظفين وتدريبهم حسب الوقت والمكان المناسب لهم.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">تاريخ التعلم الإلكتروني</h3>
+                    <p class="mb-3">ظهر مصطلح التعلم الإلكتروني بشكل احترافي لأول مرة عام <strong>1999</strong> في لوس أنجلوس خلال حلقة دراسية عن التدريب المعتمد على الحاسوب.</p>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-slate-50 border-r-4 border-[#0f766e]">
+                            <h4 class="font-bold text-[#042f2e]">1. إسحق بيتمان (1840)</h4>
+                            <p>درّس تلاميذه <strong>الاختزال</strong> عن طريق المراسلات عام 1840. أرسل بيتمان مهام منجزة عبر البريد ثم أرسل المزيد من العمل الذي يتوجب الانتهاء منه باستخدام نفس النظام.</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1"><em>الاختزال:</em> شكل من أشكال الكتابة الرمزية لتحسين سرعة الكتابة، كان رائجاً بين الصحفيين وموظفي السكرتارية.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border-r-4 border-[#0f766e]">
+                            <h4 class="font-bold text-[#042f2e]">2. سيدني بريسي (1924) — آلة الاختبار</h4>
+                            <p>بروفيسور العلوم النفسية في جامعة أوهايو، اخترع أول آلة اختبار تتيح للطلاب اختبار أنفسهم. تشبه الآلة الكاتبة مع نافذة تعرض سؤالاً له عدة خيارات، يضغط الطالب الزر للإجابة وتسجل الآلة الإجابة على عداد خلف الآلة حتى ينتهي من الأسئلة (تشبه أنظمة الاختبارات المؤتمتة).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border-r-4 border-[#0f766e]">
+                            <h4 class="font-bold text-[#042f2e]">3. ب. ف. سكينر (1954) — آلة التدريس</h4>
+                            <p>رئيس قسم علم النفس في جامعة هارفارد، اخترع آلة التدريس التي مكنت من:</p>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li>إدارة التعليم المبرمج لطلاب المدارس.</li>
+                                <li>تقديم منظومة أسئلة ليست مؤتمتة بالضرورة، لكن نصوص إجاباتها مكتوبة باستخدام عدد محدود من التعليمات البرمجية والمصطلحات التي يستخدمها الطالب.</li>
+                                <li>مقارنة الورقة مع نماذج جاهزة من الإجابات الصحيحة للتحقق من صحة إجابة الطالب.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">التعليم عن طريق الإنترنت في الوقت الحالي</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li>مع إدخال الحاسوب والإنترنت في أواخر القرن العشرين توسعت أدوات التعلم الإلكتروني.</li>
+                        <li>عام <strong>1975</strong> ظهر أول حاسوب شخصي (ومع أوائل التسعينيات زُوّدت العديد من المدارس بأدوات للتعلم الإلكتروني لتدريس مقررات عبر الإنترنت وتوفير التعليم لغير القادرين بسبب القيود الجغرافية أو ضيق الوقت).</li>
+                        <li>عام <strong>2000</strong> بدأت الشركات باستخدام التعلم الإلكتروني بغية تدريب موظفيها.</li>
+                        <li>منح الأفراد في منازلهم صلاحية الدخول إلى البرامج التي توفر شهادات عبر الإنترنت.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <h4 class="font-bold text-emerald-900 mb-2">مزايا وفوائد التعلم الإلكتروني</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>بلا حدود ولا قيود زمنية ومكانية.</li>
+                            <li>أكثر متعة: باستخدام الوسائط المتعددة والتفاعل.</li>
+                            <li>أقل كلفة: لا يتطلب مبالغ باهظة للكتب.</li>
+                            <li>يلائم تطور تقانات المعلومات والاتصالات.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <h4 class="font-bold text-amber-900 mb-2">المخاوف التي تنشأ عنه</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>العزلة:</strong> لأنه عمل فردي، وتُعالَج بالصفوف الافتراضية ومنتديات المناقشة ومؤتمرات الفيديو.</li>
+                            <li><strong>المخاوف الصحية:</strong> إجهاد العين ووضعية الجلوس السيئة.</li>
+                            <li><strong>ضرورة تأمين احتياجاته:</strong> يعتمد على تقانة المعلومات والاتصالات.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
+                        <h4 class="font-bold text-rose-900 mb-2">عقبات التعلم الإلكتروني</h4>
+                        <ol class="list-decimal list-inside space-y-1 text-sm">
+                            <li>الحاجة لتقنيات اتصال وتجهيزات متقدمة.</li>
+                            <li>الكلفة المادية المرتفعة.</li>
+                            <li>ضرورة إلمام الطالب بالتعامل مع الحاسب.</li>
+                            <li>نقص الكوادر التعليمية المؤهلة.</li>
+                            <li>عدم اعتماد معيار موحد لصياغة المحتوى.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+                        <h4 class="font-bold text-[#042f2e] mb-2">التعلم الإلكتروني المتزامن (التشاركي)</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>يلتقي المدرس مع الطلاب عبر الإنترنت أو إنترانت خاصة.</li>
+                            <li>في <strong>نفس الزمان</strong> باستخدام (الصف الافتراضي، اللقاءات السمعية البصرية).</li>
+                            <li>التواصل مؤقت ومقتصر على زمن المحاضرة.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                        <h4 class="font-bold text-indigo-950 mb-2">التعلم الإلكتروني غير المتزامن</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>يُزود الطالب بكافة متطلبات الدراسة دون تحديد زمان محدد.</li>
+                            <li>تكون الدروس مصممة لتوجيهها وفق رغبة الطالب فتتحول إلى عملية <strong>تعلم ذاتي</strong>.</li>
+                            <li>يعتمد الطلاب والمدرسون على البريد الإلكتروني أو منتديات الحوار للتواصل دون الحاجة للتواجد في نفس المكان والزمان.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">طرق التدريب المعتمدة على الوسائط المتعددة</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">1. التعلم المكروي (Microlearning)</h4>
+                            <p class="text-sm">تصميم أنشطة تعليمية مؤلفة من خطوات بسيطة في بيئات الوسائط الرقمية كالهاتف المحمول، ليكتسب المتعلم مهارات من خلال الروتين اليومي ويتجنب الجلسات المجهدة فكرياً.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">2. التعلم باستخدام اللعب</h4>
+                            <p class="text-sm">استخدام تقنيات الألعاب في سياق غير لعبي لإشراك المستخدمين وحل المشكلات والمسائل التعليمية وتطوير مهاراتهم.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">3. التعلم الموجه للفرد</h4>
+                            <p class="text-sm">تصميم مناهج دراسية وبيئات تعليمية لتلبية احتياجات الفرد بعد دراسة إمكانياته وقدراته.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">4. التعلم التلقائي</h4>
+                            <p class="text-sm">نموذج تعلم مستقبلي عبارة عن نقل المعرفة من شخص متعلم إلى شخص قابل للتعلم من خلال تسجيل إشارات الدماغ.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">التعلم مقابل التدريب</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse rounded-xl overflow-hidden border border-teal-200">
+                            <thead class="bg-[#0f766e] text-white">
+                                <tr>
+                                    <th class="p-3 text-right w-1/2">التعلم</th>
+                                    <th class="p-3 text-right w-1/2">التدريب</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-teal-100">
+                                <tr class="bg-white">
+                                    <td class="p-3 align-top">حصيلة تزويد الفرد بالمعارف والمهارات، وعملية استيعاب والاحتفاظ بالمعلومات لزيادة القدرات ومعالجة قضايا اليوم والغد.</td>
+                                    <td class="p-3 align-top">يركز على تطوير المهارات وتقديم المعلومات والمعرفة لإرشاد المتدرب كيفية إدارة وتنفيذ الأعمال اليومية واستخدام أدوات العمل المحددة.</td>
+                                </tr>
+                                <tr class="bg-teal-50/40">
+                                    <td class="p-3 align-top">يساعد في تحضير المتلقي وتزويده بالحالات غير المحددة وغير المتوقعة.</td>
+                                    <td class="p-3 align-top">يمكنه من تحمل مسؤوليات العمل والقيام بها بنفسه فيما بعد.</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-3 align-top font-semibold text-emerald-800">يساعد في تغيير سلوك الفرد وتحسين مقاربته لمعالجة القضايا.</td>
+                                    <td class="p-3 align-top font-semibold text-rose-800">التدريب لا يغيّر من سلوك الفرد.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أنماط التعلم والتدريب عبر الإنترنت</h3>
+                    <ul class="space-y-3">
+                        <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <strong class="text-[#042f2e]">1. التدريب على خدمة العملاء:</strong> يعرّف الموظفين بيئة عمل المؤسسة وينمي مهارات التواصل لرضا العملاء دون صرف مبالغ كبيرة.<br>
+                            <span class="text-xs sm:text-sm text-teal-800 font-bold">تحسين خدمة العملاء + زيادة رضا العميل + زيادة ولاء العميل = زيادة الأرباح</span>
+                        </li>
+                        <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <strong class="text-[#042f2e]">2. التدريب على المبيعات:</strong> من أكثر الطرق فاعلية من حيث التكلفة. من فوائده: سهولة الاستخدام، التفاعل، الوصول الفوري طوال اليوم، التخصص، المرونة، والمتابعة من قبل المدرب.
+                        </li>
+                        <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <strong class="text-[#042f2e]">3. تدريب العملاء:</strong> يقلل تكاليف الدعم، يجلب عملاء جدد، يبني ولاء العملاء الحاليين، يزيد الرضا، ويحقق تغذية راجعة للمنتج.
+                        </li>
+                        <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <strong class="text-[#042f2e]">4. التدريب على المنتج الجديد:</strong> متاح للموظف في الوقت الذي يناسبه ويقلل تكاليف استئجار المكان ونفقات السفر.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أهم توجهات التعلم الإلكتروني</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم المتمازج (الهجين):</strong> مزيج من التعليم التقليدي والتعلم الإلكتروني (التزامني وغير التزامني) مثل التعليم المفتوح.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم الاجتماعي التعاوني:</strong> الاستفادة من وسائل التواصل الاجتماعي للتفاعل وتوسيع المعرفة.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم باستخدام منطق اللعب:</strong> استخدام تقنيات الألعاب لإشراك الناس وتحفيزهم خارج قطاع الألعاب.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم المكروي:</strong> دروس ومشاريع قصيرة المدى بخطوات بسيطة في الروتين اليومي.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم باستخدام الفيديو:</strong> مثل YouTube لشرح العمليات خطوة بخطوة بشكل أوضح من النصوص والصور الساكنة.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم الإلكتروني السريع:</strong> إيصال المعلومة المناسبة للشخص المناسب في الوقت المناسب، وبأدوات سهلة دون مهارات برمجية.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم المخصص للفرد:</strong> يستخدم التغذية الراجعة لتخصيص سرعة التعلم، المنهاج، الأنشطة، والدروس.</div>
+                        <div class="p-3 rounded-lg bg-teal-50/60 border border-teal-100"><strong>التعلم المستمر:</strong> جزء من ممارسات الفرد اليومية لتنمية معارفه (طلب المساعدة، مراقبة ذوي الخبرة، ممارسة ما تعلمه).</div>
+                    </div>
+                </div>
+
+                <!-- Chapter 1 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل الأول (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>واحد مما يلي لا يعتبر من معوقات التعلم التقليدي: <strong>يحتاج إلى أجهزة حاسوب وإنترنت</strong>.</li>
+                        <li>يعتمد التعلم الإلكتروني على غرفة الصف والطلاب والمدرس: <strong>خطأ</strong>.</li>
+                        <li>ظهر مصطلح التعلم الإلكتروني بشكل احترافي لأول مرة عام: <strong>1999</strong>.</li>
+                        <li>درّس تلاميذه الاختزال عن طريق المراسلات عام 1840: <strong>إسحق بيتمان</strong>.</li>
+                        <li>اخترع سيدني بريسي أول آلة اختبار في عام: <strong>1924</strong>.</li>
+                        <li>بدأت الشركات عام 2000 استخدام التعلم الإلكتروني بغية: <strong>تدريب الموظفين</strong>.</li>
+                        <li>في التعلم غير المتزامن يكون التواصل مؤقتاً ومقتصراً على زمن المحاضرة: <strong>خطأ</strong>.</li>
+                        <li>الأفراد غير متشابهين في استجابتهم لأحد أساليب التدريس بنفس الطريقة: <strong>صح</strong>.</li>
+                        <li>يرتبط التعلم مع التدريب ارتباطاً وثيقاً بحيث يصعب التمييز بينهما: <strong>خطأ</strong>.</li>
+                        <li>حضور الدروس بالصف الحقيقي ثم استكمال العمل عبر الإنترنت والوسائط المتعددة: <strong>التعلم المتمازج</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 2 ==================== -->
+        <section id="ch2" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل الثاني: منصات وأدوات التعلم الإلكتروني</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 02</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">نظام إدارة التعلم (LMS)</h3>
+                    <p class="mb-2">مصطلح عالمي لنظام حاسوبي طُوّر خصيصاً لإدارة المقررات والمحتوى التعليمي على الإنترنت بدءاً من التسجيل إلى نتائج الاختبار وقبول الوظائف والتواصل. تُبنى منصات LMS اعتماداً على لغات برمجة مختلفة وتُخزّن البيانات ضمن قاعدة بيانات (منها التجارية ومنها مفتوحة المصدر).</p>
+                    <h4 class="font-bold text-[#042f2e] mt-3 mb-2">ميزات معظم أنظمة إدارة التعلم:</h4>
+                    <ol class="list-decimal list-inside space-y-1 pr-2">
+                        <li><strong>واجهة مستخدم رسومية سهلة:</strong> عملية وسهلة التصفح.</li>
+                        <li><strong>التخصيص:</strong> اختيارات اللغة وإعدادات الإبلاغات وغيرها لتناسب المعلم والمتعلم.</li>
+                        <li><strong>التسجيل:</strong> قد يسمح بدفع الرسوم الدراسية عبر الإنترنت (بطاقة ائتمان أو PayPal).</li>
+                        <li><strong>الصف الافتراضي:</strong> جدولة الجلسات وإرسال الدعوات والتذكير والتكامل مع التقويم والبريد الإلكتروني (Outlook).</li>
+                        <li><strong>الشبكات الاجتماعية:</strong> إمكانية الاندماج مع وسائل التواصل الاجتماعي.</li>
+                        <li><strong>التواصل:</strong> بريد إلكتروني، غرف دردشة، منتديات.</li>
+                        <li><strong>مسارات الحلقة الدراسية:</strong> تحديد تفاصيل المقرر الدراسي من قبل المعلم.</li>
+                        <li><strong>التقارير:</strong> عن وضع المتعلمين ونتائجهم وتصديرها إلى Excel أو التمثيل الرسومي.</li>
+                        <li><strong>الاختبار:</strong> بنى اختبار بأنواع مختلفة، أسئلة عشوائية، حد زمني، حفظ النتائج وعرضها.</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">تاريخ نظام إدارة التعلم</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li>المصطلحات العامة لوصف برامج التمرين وتعلم المهارات الأساسية: التعليم المرتكز على الحاسوب (<strong>CBI</strong>)، التعليمات بمساعدة الحاسوب (<strong>CAI</strong>)، التعلم بمساعدة الحاسوب (<strong>CAL</strong>).</li>
+                        <li>التاريخ الخاص بنظام إدارة التعلم له مصطلح آخر هو <strong>نظام التعلم المتكامل (ILS)</strong> الذي يوفر وظائف إضافية داعمة للمحتوى والإدارة والتتبع (صيغ من قِبل مؤسسة Jostens).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أدوات إنشاء ونشر مقرر تعلم إلكتروني</h3>
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>نظام إدارة التعلم (الكل في واحد):</strong> أسهل وأكثر فعالية من حيث التكلفة من استخدام أدوات فردية ومواقع ويب اعتيادية.</li>
+                        <li><strong>أدوات تصميم وإنشاء المحتوى:</strong> توفرها المؤسسات بأسعار معقولة أو منصات مجانية مثل Google.</li>
+                        <li><strong>أدوات إنتاج الوسائط المتعددة:</strong> لتسجيل فيديو، صوت، صورة، وإضافة نصوص لجعل المقرر جذاباً ومتفاعلاً.</li>
+                        <li><strong>أدوات تأليف المحتوى:</strong> برامج تُستخدم لإنشاء محتوى التعلم الإلكتروني وترتيبه في حزم معيارية متوافقة مع <strong>SCORM / AICC / CBT</strong> مثل: <em>Camtasia, Adobe, Composica, Articulate Storyline</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+                        <h4 class="font-bold text-[#042f2e] mb-2">التعلم المتزامن (مثل الصف الافتراضي)</h4>
+                        <p class="text-sm font-semibold text-emerald-800">الإيجابيات:</p>
+                        <ul class="list-disc list-inside text-sm mb-2">
+                            <li>طرح الأسئلة والإجابة فورياً.</li>
+                            <li>التواصل الفعال مع الآخرين.</li>
+                            <li>الاستخدام الديناميكي والفوري للمواد العلمية.</li>
+                        </ul>
+                        <p class="text-sm font-semibold text-rose-800">السلبيات:</p>
+                        <ul class="list-disc list-inside text-sm">
+                            <li>أقل مرونة في مسألة الوقت.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                        <h4 class="font-bold text-indigo-950 mb-2">التعلم غير المتزامن (جلسات مسجلة مسبقاً)</h4>
+                        <p class="text-sm font-semibold text-emerald-800">الإيجابيات:</p>
+                        <ul class="list-disc list-inside text-sm mb-2">
+                            <li>متابعة الدروس بوتيرة الطالب دون تعارض مع جدول أعماله.</li>
+                            <li>مثالي لمحبي التأني والبحث والتعلم الذاتي.</li>
+                        </ul>
+                        <p class="text-sm font-semibold text-rose-800">السلبيات:</p>
+                        <ul class="list-disc list-inside text-sm">
+                            <li>لا يناسب من يفتقرون لحافز التعلم الذاتي.</li>
+                            <li>لا يقدم بيئة تفاعلية والشعور بالعزلة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أنماط أنظمة إدارة التعلم</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>أنظمة مجانية مفتوحة المصدر:</strong> شيفرة المصدر متاحة بالمجان ويمكن تحسينها وتطويرها ونشرها.</li>
+                        <li><strong>أنظمة تجارية:</strong> أكثر استقراراً وخالية من العيوب مقارنة بالنسخة المجانية، وتتيح مستوى جيداً من الدعم.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">المعيار SCORM وواجهة Tin Can API</h3>
+                    <p class="mb-2"><strong>SCORM</strong> (النموذج المرجعي لغرض محتوى قابل للمشاركة): أسلوب معياري يضمن توافق الغرض التعليمي على أي نظام إدارة تعلم آخر، وينظم عملية <strong>تحميل المحتوى</strong> (عبر ملف <code>imsmanifest.xml</code>) وعملية <strong>تبادل البيانات خلال زمن التشغيل</strong>.</p>
+                    <ul class="list-disc list-inside space-y-1 pr-2 mb-3">
+                        <li><strong>SCORM 1.1:</strong> أول إصدار يستخدم XML استناداً لمواصفات AICC لكنه غير مكتمل.</li>
+                        <li><strong>SCORM 1.2:</strong> الإصدار الأول الذي استُخدم على نطاق واسع.</li>
+                        <li><strong>SCORM 2004:</strong> حلّ جميع مشاكل الإصدارات السابقة وجاء بمعايير جديدة لـ API وعنصر <strong>التسلسل الدراسي</strong>.</li>
+                    </ul>
+                    <p><strong>واجهة Tin Can API (مفتوحة المصدر):</strong> طُوّرت لإضافة وظائف مطلوبة إلى SCORM وإلغاء قيوده القديمة. من ميزاتها: البساطة، التدابير الأمنية، تشغيل الدروس خارج LMS، دعم الهاتف المحمول والعمل دون اتصال، وتقارير أكثر تفصيلاً.</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                    <h4 class="font-bold text-[#042f2e] mb-1">نظام إدارة التعلم مودل (Moodle)</h4>
+                    <p class="text-sm">منصة تعلم مفتوحة المصدر مجانية تدعم أكثر من 75 لغة. طوّرها مارتن دوجياماس وأُطلقت النسخة الأولى في <strong>20 آب 2002</strong>، وتطورها حالياً شركة Moodle الأسترالية.</p>
+                </div>
+
+                <!-- Chapter 2 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل الثاني (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>يكون المنتج التجاري من نظم إدارة التعلم أقل استقراراً من النسخ المجانية: <strong>خطأ</strong>.</li>
+                        <li>لنظام إدارة التعلم تاريخه الخاص من خلال مصطلح نظام التعلم المتكامل (ILS): <strong>صح</strong>.</li>
+                        <li>حضور جلسات التعلم غير المتزامن يتم عندما لا يكون الطالب أو المدرس متصلاً بالإنترنت: <strong>صح</strong>.</li>
+                        <li>أفضل الأمثلة على التعلم الإلكتروني غير المتزامن: <strong>البريد الإلكتروني</strong>.</li>
+                        <li>يعتمد إصدار SCORM التالي على معايير جديدة لـ API: <strong>SCORM 2004</strong>.</li>
+                        <li>واجهة برمجة تطبيقات مفتوحة المصدر تلغي قيود SCORM: <strong>Tin Can</strong>.</li>
+                        <li>مودل (Moodle) هو: <strong>منصة تعلم مفتوحة المصدر</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 3 ==================== -->
+        <section id="ch3" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل الثالث: أنظمة إدارة التعلم</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 03</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">تعريف وأهمية أنظمة إدارة التعلم</h3>
+                    <p class="mb-2">طيف واسع من الأنظمة التي تنظم وتوفر خدمات تعليمية آنية لكافة المشاركين (معلمين، متعلمين، مسؤولين، إداريين). تُعتبر مكافئة لمجمع جامعي، وكماعد شخصي للمعلم عبر توليد تقارير المتابعة، وحجر الزاوية في بيئة التعلم الافتراضي.</p>
+                    <h4 class="font-bold text-[#042f2e] mt-3 mb-2">الإمكانات الأساسية المطلوبة:</h4>
+                    <ol class="list-decimal list-inside space-y-1 pr-2">
+                        <li>إدارة الأدوار والمستخدمين والمحتوى (متعلم، معلم).</li>
+                        <li>إجراء عملية مراقبة الأداء والمتابعة والتقييم.</li>
+                        <li>إتاحة التغذية الراجعة ووسائل التواصل وتبادل المعلومات:
+                            <ul class="list-disc list-inside pr-6 text-sm text-slate-700">
+                                <li>فائدة التغذية الراجعة من المتعلم إلى المعلم: تحسين بنية المواد وإضافة أو حذف أو تعديل بعضها.</li>
+                                <li>فائدة التغذية الراجعة من المعلم إلى المتعلم: تحسين الأداء وتجاوز نقاط الضعف.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="font-bold text-[#042f2e] mb-2">أنظمة إدارة تعليم عامة</h4>
+                        <p class="text-sm">تعتمد المعايير العالمية، قابلية التحديث، التخديم الجيد لكل أنواع الاتصالات، التسجيل والدفع الآمن، التحقق من الهوية، توزيع الصلاحيات، إدارة المحتوى، أدوات البحث، وتوليد التقارير الإحصائية.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+                        <h4 class="font-bold text-[#0f766e] mb-2">أنظمة إدارة تعلم آنية مزودة بصفوف افتراضية</h4>
+                        <p class="text-sm">بالإضافة لما سبق: تأمين أدوات الصف الافتراضي والجلسات المتزامنة، تنظيم وجدولة المواعيد، تسجيل الجلسات وحفظها في مكتبة إلكترونية، إصدار لوائح بالمتعلمين، وربط البريد الإلكتروني بالصفوف.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">المواصفات العامة للواجهات وأدوات البحث</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>الواجهات:</strong> سهلة الاستخدام، واضحة، جذابة، قابلة للتعديل والتشكيل، وتحتوي الصفحة الابتدائية على تسجيل الدخول للمستخدمين المعرّفين فقط.</li>
+                        <li><strong>أدوات البحث:</strong> أن تكون نتائج البحث <strong>روابط تشعبية</strong> للوصول إلى معلومات أدق وأعمق.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">معايرة أنظمة إدارة التعلم (الجهات المعيارية)</h3>
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>هيئة IEEE:</strong> الجسم الرئيس لوضع معايير إدارة التعلم في الولايات المتحدة.</li>
+                        <li><strong>لجنة SC36:</strong> لجنة فرعية تتبع لهيئة ISO لتطوير معايير التعلم.</li>
+                        <li><strong>لجنة AICC:</strong> طورت برامج تدريبية مخصصة لصناعة الطيران ونموذجاً موحداً لإدارة المحتوى.</li>
+                        <li><strong>التجمع IMS Global Consortium:</strong> مجمع دولي لتوصيف الأنظمة وملحقاتها والأغراض التعليمية.</li>
+                        <li><strong>هيئة ADLNet:</strong> وصفت معيار <strong>SCORM</strong>.</li>
+                        <li><strong>LRN:</strong> أنجزته مايكروسوفت اعتماداً على توصيف IMS Content Packaging.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أمثلة ومستقبل أنظمة إدارة التعلم</h3>
+                    <p class="mb-2"><strong>من أمثلة أنظمة إدارة التعلم:</strong> Moodle, Canvas, Docebo, Litmos, Adobe, SumTotal Systems.</p>
+                    <p><strong>مستقبل أنظمة إدارة التعلم:</strong> مكاملة أنظمة التعلم الحالية مع مفاهيم حديثة مثل: الحقيقة الافتراضية، الطرفيات الذكية الموزعة، إنترنت الأشياء (IoT)، وإنترنت جميع الأشياء (IoE).</p>
+                </div>
+
+                <!-- Chapter 3 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل الثالث (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>يمكننا اعتبار نظام إدارة التعلم مكافئاً لمجمع جامعي: <strong>صح</strong>.</li>
+                        <li>لا يُعتبر من المواصفات الفنية لنظام إدارة تعلم عام: <strong>إمكانية إصدار لوائح بالمتعلمين الذين يتابعون الجلسات</strong>.</li>
+                        <li>من المهم أن يؤمن نظام إدارة التعلم إمكانية جدولة مواعيد الدروس: <strong>صح</strong>.</li>
+                        <li>حصول المستخدم على نتائج البحث على شكل روابط تشعبية هو من مواصفات: <strong>أدوات البحث الخاصة بنظام إدارة التعلم</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 4 ==================== -->
+        <section id="ch4" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل الرابع: أنظمة إدارة المحتوى التعليمي (LCMS)</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 04</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">الغرض التعليمي (Learning Object)</h3>
+                    <p class="mb-2">كيان رقمي تم تصميمه ليحقق هدفاً تعليمياً محدداً ويمكن إعادة استخدامه. يتميز بأنه: <strong>قابل للفهرسة بسهولة</strong>، <strong>قابل لإعادة الاستخدام</strong>، و<strong>قابل لتقديم محتواه بأساليب مختلفة</strong>.</p>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li>ينسب مصطلح الغرض التعليمي إلى <strong>Wayne Hodgins</strong> (فكرة لعبة Lego).</li>
+                        <li>عام <strong>1994</strong> بدأت IEEE و IMS وضع معايير للأغراض التعليمية.</li>
+                        <li>عام <strong>1998</strong> أصدرت <strong>Cisco</strong> وثيقتها حول الأغراض التعليمية.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">بنية الغرض التعليمي (RLO و RIO)</h3>
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>عناصر المادة التعليمية (RLO):</strong> مقدمة المادة الدراسية، مجموعة من أغراض المعلومات القابلة لإعادة الاستخدام (RIO)، خلاصة عن الموضوع، وتمارين وامتحانات.</li>
+                        <li><strong>عناصر المقدمة:</strong> التمهيد، الأهمية، المخطط العام، السيناريو، الهدف، والمؤهلات/المتطلبات.</li>
+                        <li><strong>عناصر كل غرض معلومات (RIO):</strong> المحتوى، التمارين العملية، التقييم، والمراجع والمصادر.</li>
+                        <li><strong>تصنيف أسئلة التقييمات:</strong> استذكار، تحليل، تركيب، تطبيق.</li>
+                        <li><strong>أنماط أغراض المعلومات:</strong> المفهوم، الحقيقة، الإجراء، الإجرائية، المبدأ.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">مقارنة بين LMS و LCMS</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm border-collapse rounded-xl overflow-hidden border border-teal-200">
+                            <thead class="bg-[#0f766e] text-white">
+                                <tr>
+                                    <th class="p-3 text-right w-1/2">نظام إدارة التعلم (LMS)</th>
+                                    <th class="p-3 text-right w-1/2">نظام إدارة المحتوى التعليمي (LCMS)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-teal-100">
+                                <tr class="bg-white">
+                                    <td class="p-3">تقديم المحتوى وإدارته وإدارة أدوار المستخدمين ومتابعتهم.</td>
+                                    <td class="p-3">تصنيع وإدارة وتخزين الأغراض التعليمية في قاعدة بيانات لإعادة استخدامها.</td>
+                                </tr>
+                                <tr class="bg-teal-50/40">
+                                    <td class="p-3">يؤمن وسائل تواصل للمعلمين والمتعلمين.</td>
+                                    <td class="p-3">مختص بالمحتوى ولا يهتم بتأمين وسائل التواصل.</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-3">لا يصنّع المحتوى عادةً بل يستقبله عبر أداة تطوير محتوى.</td>
+                                    <td class="p-3">يصنّع المحتوى ويطوره داخلياً.</td>
+                                </tr>
+                                <tr class="bg-teal-50/40">
+                                    <td class="p-3">مثال: <strong>Docebo / Moodle</strong></td>
+                                    <td class="p-3">مثال: <strong>Elucidat</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">مجموعات وظائف نظام إدارة المحتوى</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>لجميع المستخدمين:</strong> الولوج إلى النظام، تعديل كلمة السر، استعراض المناهج والدروس، البحث.</li>
+                        <li><strong>لمدير النظام:</strong> إضافة مستخدم أو حذفه، إضافة منهاج أو حذفه أو تعديل بنيته (وليس محتواه).</li>
+                        <li><strong>للمعلمين:</strong> بناء درس أو فقرة أو حذفها أو تعديلها، إعادة استخدام محتوى موجود.</li>
+                        <li><strong>للمتعلمين:</strong> استعراض المواد، تقييم نفسه عبر تدريبات وتقييمات.</li>
+                    </ul>
+                </div>
+
+                <!-- Chapter 4 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل الرابع (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>يُنسب مصطلح الغرض التعليمي إلى: <strong>Wayne Hodgins</strong>.</li>
+                        <li>إصدار Cisco لوثيقتها حول الأغراض التعليمية كان عام: <strong>1998</strong>.</li>
+                        <li>يُعتبر LMS و LCMS نظامين متطابقين تماماً: <strong>خطأ</strong>.</li>
+                        <li>من الوظائف المتاحة لجميع المستخدمين: <strong>تعديل كلمة السر، البحث، الولوج إلى النظام</strong>.</li>
+                        <li>من الوظائف المتاحة لمدير النظام فقط: <strong>إضافة منهاج جديد أو حذفه، إضافة مستخدم أو حذفه</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 5 ==================== -->
+        <section id="ch5" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل الخامس: أنظمة إدارة الامتحانات (AMS)</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 05</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">تطور أنظمة الامتحانات</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">OMR</h4>
+                            <p class="text-sm">أنظمة امتحانات مؤتمتة في عملية <strong>التصحيح فقط</strong>. سريعة ودقيقة لكنها تعاني من قصور في أنماط الأسئلة وعدم توفير معلومات تقييمية.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <h4 class="font-bold text-[#042f2e]">CBA</h4>
+                            <p class="text-sm">أنظمة تعتمد على الحاسوب في تقديم الامتحان، التقييم، توليد التقارير والتغذية الراجعة.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
+                            <h4 class="font-bold text-[#0f766e]">CAA</h4>
+                            <p class="text-sm">أنظمة مؤتمتة بشكل كامل تدير إدخال الأسئلة وتوليد الامتحانات والتصحيح والتقارير والعمليات الإدارية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">الأنظمة الجزئية لنظام إدارة الامتحانات (10 أنظمة)</h3>
+                    <ol class="list-decimal list-inside grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-2">
+                        <li>نظام إدارة المستخدمين (معلم، مصحح، مشرف، مدير نظام).</li>
+                        <li>نظام إدارة المتعلمين (داخليون / خارجيون).</li>
+                        <li>نظام إدارة المجموعات.</li>
+                        <li>نظام إدارة الصلاحيات (يحدده مدير النظام فقط).</li>
+                        <li>نظام إدارة بنية المحتوى والمناهج (بنية شجرية).</li>
+                        <li>نظام إدارة بنك الأسئلة.</li>
+                        <li>نظام إدارة بنك الامتحانات (عشوائي / يدوي).</li>
+                        <li>نظام إدارة الجدولة الزمنية.</li>
+                        <li>نظام إدارة التقارير (كلاسيكية تفصيلية / إحصائية لاتخاذ القرارات).</li>
+                        <li>نظام المراقبة (يسجل كل العمليات ضد القرصنة).</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أنواع الامتحانات</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>تشخيصية:</strong> تكتشف معارف المتعلم ونقاط قوته وضعفه.</li>
+                        <li><strong>تكيفية:</strong> تتكيف مع قدرات المتعلم (تبدأ سهلة وتزداد صعوبتها تدريجياً).</li>
+                        <li><strong>تقويمية:</strong> تزود المتعلم بتغذية راجعة على أجزاء من المنهاج بالتزامن مع التعلم.</li>
+                        <li><strong>تجميعية:</strong> تقيم المتعلم في نهاية المنهاج (الامتحانات الرسمية عادةً من هذا النمط).</li>
+                    </ul>
+                </div>
+
+                <!-- Chapter 5 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل الخامس (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>يُعتبر نظام إدارة الصلاحيات نظاماً جزئياً من: <strong>نظام إدارة الامتحانات</strong>.</li>
+                        <li>المتعلمون الذين لا ينتمون للمؤسسة هم المتعلمون الداخليون: <strong>خطأ</strong> (خارجيون).</li>
+                        <li>التقارير التي تعطي معلومات تفصيلية هي تقارير إحصائية: <strong>خطأ</strong> (كلاسيكية).</li>
+                        <li>التقارير التي تساعد على اتخاذ القرارات وتقييم العملية ككل هي الكلاسيكية: <strong>خطأ</strong> (الإحصائية).</li>
+                        <li>بشكل عام تكون الامتحانات الرسمية من النمط التجميعي: <strong>صح</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CHAPTER 6 ==================== -->
+        <section id="ch6" class="section-anchor bg-white rounded-2xl shadow-sm border border-teal-100 overflow-hidden card-hover">
+            <div class="bg-[#042f2e] text-white px-6 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-extrabold">الفصل السادس: مفاهيم حديثة في التعلم الإلكتروني</h2>
+                <span class="text-xs bg-teal-800 text-teal-100 px-3 py-1 rounded-full font-semibold">Ch 06</span>
+            </div>
+            <div class="p-6 space-y-6 text-slate-800 leading-loose text-sm sm:text-base">
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">1. التعلم عن طريق الألعاب</h3>
+                    <p class="mb-2">استخدام عناصر الألعاب (التنافس، المستويات، النقاط، الجوائز) للاستحواذ على اهتمام المتعلمين، باستخدام مبدأ <strong>Scaffolded Learning</strong> (تقسيم الدرس إلى أجزاء صغيرة تزداد صعوبتها تدريجياً).</p>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>لعبة Ribbon Hero 2:</strong> لإتقان أساسيات برامج Microsoft Office وتربط التقدم بالفيسبوك.</li>
+                        <li><strong>لعبة Virtonomics:</strong> لعبة محاكاة عالمية تتيح لطلاب الجامعات ممارسة الأعمال الاقتصادية التنافسية.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">2. دور شبكات التواصل الاجتماعي في التعليم</h3>
+                    <p><strong>مؤثر هاوثورن (Hawthorne effect):</strong> أداء المتعلم يتغير إيجابياً بمجرد إحساسه بأنه قيد الملاحظة والمتابعة.</p>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">3. الحقيقة المدمجة (AR) والحقيقة الافتراضية (VR)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                        <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                            <h4 class="font-bold text-[#0f766e] mb-1">الحقيقة المدمجة (AR)</h4>
+                            <p class="text-sm">طبقة من المعلومات (نصوص، وسائط) تُسقط على أشياء من العالم الفيزيائي الحقيقي وفي الزمن الحقيقي. تطويرها يأخذ وقتاً أطول من VR.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200">
+                            <h4 class="font-bold text-indigo-950 mb-1">الحقيقة الافتراضية (VR)</h4>
+                            <p class="text-sm">تستبدل العالم الحقيقي بعالم آخر يحاكيه باستخدام تكنولوجيا الحاسوب ووحدات الإظهار الموضوعة على الرأس ثلاثية الأبعاد.</p>
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-[#042f2e] mb-1.5">أنماط الحقيقة المدمجة:</h4>
+                    <ol class="list-decimal list-inside space-y-1 text-sm pr-2">
+                        <li>القائمة على الإسقاط.</li>
+                        <li>القائمة على التعرف أو العلامة.</li>
+                        <li>القائمة على الموضع (غير القائمة على العلامة).</li>
+                        <li>القائمة على التحديد (تعرف + إسقاط).</li>
+                        <li>القائمة على التراكب (مثل تراكب صورة أشعة عظم مكسور على يد المريض).</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0f766e] border-b border-teal-100 pb-1.5 mb-3">أمثلة وتطبيقات المحاكاة في التعليم</h3>
+                    <ul class="list-disc list-inside space-y-1 pr-2">
+                        <li><strong>Help Me See:</strong> تدريب أطباء العيون على العمليات الجراحية لمعالجة الزرق بتكلفة منخفضة وجودة عالية.</li>
+                        <li><strong>Simodont:</strong> تدريب أطباء الأسنان على المعالجات السنية بنفس الأدوات والأصوات وصور ثلاثية الأبعاد.</li>
+                        <li><strong>Fused Reality:</strong> يستخدم AR و VR لتدريب الطيارين على الإجراءات الخطرة أثناء الطيران الفعلي.</li>
+                        <li>تطبيقات أخرى: Soldier (القتال)، Parachute (القفز المظلي)، Anatomy (التشريح)، VERTEX (التصليحات الميكانيكية).</li>
+                    </ul>
+                </div>
+
+                <!-- Chapter 6 Exercises -->
+                <div class="p-4 sm:p-5 rounded-xl bg-indigo-50/60 border border-indigo-200">
+                    <h3 class="font-extrabold text-indigo-950 mb-3">تدريبات الفصل السادس (أهم الأسئلة والأجوبة)</h3>
+                    <ul class="space-y-1.5 text-sm list-disc list-inside">
+                        <li>تُستخدم الألعاب التعليمية للتسلية والترفيه فقط: <strong>خطأ</strong>.</li>
+                        <li>لعبة Virtonomics تسمح للمتعلمين بالانتساب إلى شركات حقيقية: <strong>خطأ</strong> (محاكاة).</li>
+                        <li>مؤثر هاوثورن: أداء المتعلم يتغير إيجابياً نتيجة إحساسه أنه قيد الملاحظة: <strong>صح</strong>.</li>
+                        <li>الحقيقة المدمجة القائمة على العلامة هي القائمة على: <strong>التعرف</strong>.</li>
+                        <li>نظام يستخدم الحقيقة المدمجة والافتراضية لتدريب الطيارين أثناء الطيران الفعلي: <strong>Fused Reality</strong>.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#042f2e] text-teal-100/80 border-t border-teal-900 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center space-y-2">
+            <p class="text-sm sm:text-base font-semibold text-white">
+                بالتوفيق للجميع في الامتحان — شاركوا هذا الملخص مع زملائكم لتعم الفائدة 🌟
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm pt-1">
+                <a href="https://muhmmaed-nur.github.io/goe301_exam/" target="_blank" rel="noopener noreferrer" class="text-teal-200 hover:text-white underline">أسئلة مهمة</a>
+                <span class="text-teal-700">|</span>
+                <a href="https://muhmmaed-nur.github.io/goe301_exam/goe301_exam-v3.html" target="_blank" rel="noopener noreferrer" class="text-teal-200 hover:text-white underline">جميع أسئلة المقرر</a>
+            </div>
+            <p class="text-xs sm:text-sm text-teal-300/75 font-mono tracking-wide pt-1" dir="ltr">
+                by Muhammed Nur BENNA
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
